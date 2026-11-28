@@ -1,0 +1,34 @@
+[package]
+name = "ferro-wc"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Suckless floating Wayland compositor (cwm/fvwm feel, dwl-style config)"
+
+[dependencies]
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+bitflags = "2"
+png = "0.17"
+smithay-drm-extras = { version = "0.1", default-features = false }
+
+[dependencies.smithay]
+version = "0.7"
+default-features = false
+features = [
+    "backend_winit",
+    "wayland_frontend",
+    "desktop",
+    "renderer_gl",
+    "backend_libinput",
+    "backend_udev",
+    "backend_drm",
+    "backend_gbm",
+    "backend_egl",
+    "backend_session_libseat",
+]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3
